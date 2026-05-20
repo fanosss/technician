@@ -1,0 +1,513 @@
+-- phpMyAdmin SQL Dump
+-- version 3.5.2.2
+-- http://www.phpmyadmin.net
+--
+-- Host: 127.0.0.1
+-- Generation Time: Jul 07, 2018 at 02:44 PM
+-- Server version: 5.5.27
+-- PHP Version: 5.4.7
+
+SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8 */;
+
+--
+-- Database: `water44`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `approvedtable`
+--
+
+CREATE TABLE IF NOT EXISTS `approvedtable` (
+  `id` int(34) NOT NULL AUTO_INCREMENT,
+  `first_name` varchar(34) NOT NULL,
+  `last_name` varchar(34) NOT NULL,
+  `customer_id` int(20) NOT NULL,
+  `kebele` int(2) NOT NULL,
+  `house_number` int(12) NOT NULL,
+  PRIMARY KEY (`id`,`customer_id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=11 ;
+
+--
+-- Dumping data for table `approvedtable`
+--
+
+INSERT INTO `approvedtable` (`id`, `first_name`, `last_name`, `customer_id`, `kebele`, `house_number`) VALUES
+(3, 'teklu', 'tasama', 1778, 1, 12),
+(4, 'habraham', 'asfaw', 1521, 4, 1),
+(5, 'megertu', 'belay', 1172, 1, 2),
+(6, 'alemu', 'misgana', 1261, 1, 4),
+(7, 'imabet ', 'abowa', 1559, 2, 8),
+(8, 'gamme', 'taddfg', 1235, 1, 678),
+(9, 'qsd', 'asxd', 1290, 1, 456),
+(10, 'ddd', 'ffcff', 1778, 2, 54);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `bankaccount`
+--
+
+CREATE TABLE IF NOT EXISTS `bankaccount` (
+  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `bank_Name` varchar(100) NOT NULL,
+  `bank_Branch` varchar(100) NOT NULL,
+  `Bank Code` int(200) NOT NULL,
+  `accountnumber` int(100) NOT NULL,
+  `account_password` varchar(100) NOT NULL,
+  `balance` double NOT NULL,
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `customer_id` int(50) NOT NULL,
+  PRIMARY KEY (`accountnumber`),
+  UNIQUE KEY `id` (`id`,`account_password`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=4 ;
+
+--
+-- Dumping data for table `bankaccount`
+--
+
+INSERT INTO `bankaccount` (`id`, `bank_Name`, `bank_Branch`, `Bank Code`, `accountnumber`, `account_password`, `balance`, `first_name`, `last_name`, `customer_id`) VALUES
+(3, 'CBE', 'mettu', 1778, 100006436, '2214', 6241.5, 'teklu', 'tesema', 1778),
+(2, 'cbe', 'mettu', 12345, 2147483647, '2220', 10000000, 'habraham', 'asfaw', 2220);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `consumtionpayedcustomer`
+--
+
+CREATE TABLE IF NOT EXISTS `consumtionpayedcustomer` (
+  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `customerfirstname` varchar(300) NOT NULL,
+  `customerlastname` varchar(300) NOT NULL,
+  `meterid` varchar(30) NOT NULL,
+  `customer_id` varchar(20) NOT NULL,
+  `housenumber` varchar(20) NOT NULL,
+  `kebele` varchar(10) NOT NULL,
+  `Date` varchar(2) NOT NULL,
+  `Month` varchar(2) NOT NULL,
+  `Year` varchar(10) NOT NULL,
+  `previous_Reading` int(100) NOT NULL,
+  `present_Reading` int(100) NOT NULL,
+  `consumtion` float NOT NULL,
+  `price` float NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=39 ;
+
+--
+-- Dumping data for table `consumtionpayedcustomer`
+--
+
+INSERT INTO `consumtionpayedcustomer` (`id`, `customerfirstname`, `customerlastname`, `meterid`, `customer_id`, `housenumber`, `kebele`, `Date`, `Month`, `Year`, `previous_Reading`, `present_Reading`, `consumtion`, `price`) VALUES
+(32, 'alemu', 'misgana', '2212', '2212', '4545', '01', '02', '02', '2011', 500, 600, 100, 700),
+(33, 'megertu', 'belay', '2214', '2214', '4545', '01', '04', '04', '2011', 600, 650, 50, 350),
+(38, 'teklu', 'tesema', '9', '2345', '8', '02', '03', '03', '2011', 87, 100, 13, 58.5);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `creataccountadmin`
+--
+
+CREATE TABLE IF NOT EXISTS `creataccountadmin` (
+  `record_no` int(30) NOT NULL,
+  `first_name` varchar(30) NOT NULL,
+  `last_name` varchar(70) NOT NULL,
+  `email` varchar(70) NOT NULL,
+  `user_name` varchar(70) NOT NULL,
+  `password` varchar(70) NOT NULL,
+  PRIMARY KEY (`record_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `creataccountadmin`
+--
+
+INSERT INTO `creataccountadmin` (`record_no`, `first_name`, `last_name`, `email`, `user_name`, `password`) VALUES
+(0, 'teklu', 'tesema', 'teklu2220@gmail.com', 'teklu', 'b59c67bf196a4758191e42f76670ceba');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `creataccountbillofficer`
+--
+
+CREATE TABLE IF NOT EXISTS `creataccountbillofficer` (
+  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `employeeid` int(200) NOT NULL,
+  `first_name` varchar(200) NOT NULL,
+  `last_name` varchar(200) NOT NULL,
+  `email` varchar(200) NOT NULL,
+  `password` varchar(200) NOT NULL,
+  `user_name` varchar(200) NOT NULL,
+  `pinnumber` int(200) NOT NULL,
+  PRIMARY KEY (`employeeid`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=8 ;
+
+--
+-- Dumping data for table `creataccountbillofficer`
+--
+
+INSERT INTO `creataccountbillofficer` (`id`, `employeeid`, `first_name`, `last_name`, `email`, `password`, `user_name`, `pinnumber`) VALUES
+(5, 1234, 'teklu', 'tesema', 'teklu@gmail.com', 'd2a27e83d429f0dcae6b937cf440aeb1', 'teklu', 12345),
+(7, 1267, 'nimoona', 'CVH', 'hab@gmail.com', '23b4db2c46072b9a4fc770ea1c162bfa', 'bills', 667),
+(6, 1789, 'taklu', 'Tasamaa', 'tak@gmail.com', 'b5237b6a7892a42a4a7a60fdfbe828b9', 'bills', 3434);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `creataccountformeterreader`
+--
+
+CREATE TABLE IF NOT EXISTS `creataccountformeterreader` (
+  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `employeeid` int(200) NOT NULL,
+  `first_name` varchar(200) NOT NULL,
+  `last_name` varchar(200) NOT NULL,
+  `email` varchar(200) NOT NULL,
+  `password` varchar(200) NOT NULL,
+  `user_name` varchar(200) NOT NULL,
+  `pinnumber` int(200) NOT NULL,
+  PRIMARY KEY (`employeeid`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=20 ;
+
+--
+-- Dumping data for table `creataccountformeterreader`
+--
+
+INSERT INTO `creataccountformeterreader` (`id`, `employeeid`, `first_name`, `last_name`, `email`, `password`, `user_name`, `pinnumber`) VALUES
+(19, 1111, 'teklu', 'tesema', 'tek@gmail.com', '9aee390f19345028f03bb16c588550e1', 'teklu', 989),
+(12, 1234, 'takee', 'tasama', 'take@gmail.com', 'd2a27e83d429f0dcae6b937cf440aeb1', 'takee', 12345),
+(15, 1261, 'Alexaa', 'misgana', 'alex@gmail.com', '96e79218965eb72c92a549dd5a330112', 'alex', 135),
+(14, 1267, 'habrham', 'assfaw', 'hab@gmail.com', '003eba3286b6645a3ba25d1b506f7945', 'tecno', 3466),
+(18, 1272, 'hhhhhhhhggg', 'eeeeeeyhhh', 'eee2@GMAIL.COM', '36d04a9d74392c727b1a9bf97a7bcbac', 'AAAAAA', 880009),
+(17, 1778, 'nimoo', 'keenyaa', 'nimoon@gmail.com', '7fa8282ad93047a4d6fe6111c93b308a', 'meter', 345),
+(16, 1827, 'WANDU', 'girmaye', 'wandu@gmail.com', '558ddfdd3620c111fe112b4671b77c6d', 'meter', 123),
+(13, 12345, 'alemayehu', 'nega', 'nega@gmail.com', 'd5e2fbef30a4eb668a203060ec8e5eef', 'alemayehu', 123456);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `creataccountmanager`
+--
+
+CREATE TABLE IF NOT EXISTS `creataccountmanager` (
+  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `employeeid` int(200) NOT NULL,
+  `first_name` varchar(200) NOT NULL,
+  `last_name` varchar(200) NOT NULL,
+  `email` varchar(200) NOT NULL,
+  `password` varchar(200) NOT NULL,
+  `user_name` varchar(200) NOT NULL,
+  `pinnumber` int(200) NOT NULL,
+  PRIMARY KEY (`employeeid`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=7 ;
+
+--
+-- Dumping data for table `creataccountmanager`
+--
+
+INSERT INTO `creataccountmanager` (`id`, `employeeid`, `first_name`, `last_name`, `email`, `password`, `user_name`, `pinnumber`) VALUES
+(5, 1234, 'alemu ', 'misgana', 'hab@gmail.com', 'd2a27e83d429f0dcae6b937cf440aeb1', 'habraham', 12345),
+(6, 1778, 'teklu', 'tesema', 'tek@GMAIL.COM', 'dc94400359436f34843a23fd3c50d7b0', 'manager', 7899);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `creataccounttechnicalsupervisor`
+--
+
+CREATE TABLE IF NOT EXISTS `creataccounttechnicalsupervisor` (
+  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `employeeid` int(200) NOT NULL,
+  `first_name` varchar(200) NOT NULL,
+  `last_name` varchar(200) NOT NULL,
+  `email` varchar(200) NOT NULL,
+  `password` varchar(200) NOT NULL,
+  `user_name` varchar(200) NOT NULL,
+  `pinnumber` int(200) NOT NULL,
+  PRIMARY KEY (`employeeid`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=9 ;
+
+--
+-- Dumping data for table `creataccounttechnicalsupervisor`
+--
+
+INSERT INTO `creataccounttechnicalsupervisor` (`id`, `employeeid`, `first_name`, `last_name`, `email`, `password`, `user_name`, `pinnumber`) VALUES
+(7, 1234, 'teklu', 'tesema', 'alemu@gmail.com', 'd2a27e83d429f0dcae6b937cf440aeb1', 'alemu', 12345),
+(8, 1521, 'Habraham', 'Asfaw', 'Hab@GMAIL.COM', '9f6fcdf65c42ea3e7e9822fea307b5a1', 'habrish', 123);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `customer`
+--
+
+CREATE TABLE IF NOT EXISTS `customer` (
+  `id` int(50) NOT NULL AUTO_INCREMENT,
+  `firstname` varchar(50) NOT NULL,
+  `lastname` varchar(50) NOT NULL,
+  `customerfirstname` varchar(50) NOT NULL,
+  `customerlastname` varchar(50) NOT NULL,
+  `Kebele` varchar(50) NOT NULL,
+  `housenumber` varchar(50) NOT NULL,
+  `customer_id` varchar(50) NOT NULL,
+  `meterid` varchar(100) NOT NULL,
+  `Day` varchar(2) NOT NULL,
+  `Month` varchar(2) NOT NULL,
+  `Year` varchar(5) NOT NULL,
+  `metersize` varchar(100) NOT NULL,
+  PRIMARY KEY (`meterid`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=2215 ;
+
+--
+-- Dumping data for table `customer`
+--
+
+INSERT INTO `customer` (`id`, `firstname`, `lastname`, `customerfirstname`, `customerlastname`, `Kebele`, `housenumber`, `customer_id`, `meterid`, `Day`, `Month`, `Year`, `metersize`) VALUES
+(2214, 'yyy', 'rrr', 'TAKLU', 'TAAMMA', '01', '12', '2214', '1212', '12', '12', '2012', '20');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `dtcwssaccount`
+--
+
+CREATE TABLE IF NOT EXISTS `dtcwssaccount` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `accountnumber` int(30) NOT NULL,
+  `accountbalance` float NOT NULL,
+  `orginazationname` varchar(200) NOT NULL,
+  PRIMARY KEY (`accountnumber`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=2 ;
+
+--
+-- Dumping data for table `dtcwssaccount`
+--
+
+INSERT INTO `dtcwssaccount` (`id`, `accountnumber`, `accountbalance`, `orginazationname`) VALUES
+(1, 123456789, 5058.5, 'Debre Tabor City Water Supply Service');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `newcustomerlineconection`
+--
+
+CREATE TABLE IF NOT EXISTS `newcustomerlineconection` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `firstname` varchar(33) NOT NULL,
+  `lastname` varchar(33) NOT NULL,
+  `kebele` varchar(2) NOT NULL,
+  `housenumber` int(7) NOT NULL,
+  `idnumber` int(7) NOT NULL,
+  `phonenumber` int(12) NOT NULL,
+  `metersize` varchar(6) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=14 ;
+
+--
+-- Dumping data for table `newcustomerlineconection`
+--
+
+INSERT INTO `newcustomerlineconection` (`id`, `firstname`, `lastname`, `kebele`, `housenumber`, `idnumber`, `phonenumber`, `metersize`) VALUES
+(1, 'teklu', 'tesema', '03', 7777, 898989, 99999999, '1/2"'),
+(7, 'alemu', 'misgana', '01', 2, 2212, 987654, '3/4"'),
+(13, 'TAKLU', 'TAAMMA', '01', 12, 2214, 9967999, '1/2"');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `oldcustomeordermaintenance`
+--
+
+CREATE TABLE IF NOT EXISTS `oldcustomeordermaintenance` (
+  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `firstname` varchar(44) NOT NULL,
+  `lastname` varchar(44) NOT NULL,
+  `kebele` varchar(2) NOT NULL,
+  `housenumber` int(7) NOT NULL,
+  `customerid` int(10) NOT NULL,
+  `meterid` varchar(20) NOT NULL,
+  `textarea` varchar(555) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=10 ;
+
+--
+-- Dumping data for table `oldcustomeordermaintenance`
+--
+
+INSERT INTO `oldcustomeordermaintenance` (`id`, `firstname`, `lastname`, `kebele`, `housenumber`, `customerid`, `meterid`, `textarea`) VALUES
+(7, 'Taklu', 'tesemma', '01', 4545, 2214, '2220444', 'ggttgthhhhhh\r\niiiiiii'),
+(8, '', '', '', 0, 2214, '1212', 'rrrrrrreee'),
+(9, 'TAKLU', 'TAAMMA', '01', 12, 2214, '1212', 'wwwwwwwwwwwwwwww');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `registration`
+--
+
+CREATE TABLE IF NOT EXISTS `registration` (
+  `id` int(4) NOT NULL AUTO_INCREMENT,
+  `first_name` varchar(33) NOT NULL,
+  `last_name` varchar(33) NOT NULL,
+  `customer_id` int(5) NOT NULL,
+  `kebele` varchar(2) NOT NULL,
+  `house_number` int(5) NOT NULL,
+  `user_name` varchar(33) NOT NULL,
+  `password` varchar(33) NOT NULL,
+  `pinnumber` int(200) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=16 ;
+
+--
+-- Dumping data for table `registration`
+--
+
+INSERT INTO `registration` (`id`, `first_name`, `last_name`, `customer_id`, `kebele`, `house_number`, `user_name`, `password`, `pinnumber`) VALUES
+(7, 'TAKLU', 'TAAMMA', 2214, '01', 12, 'NNNNNN', 'b59c67bf196a4758191e42f76670ceba', 1212),
+(8, 'oromo', 'bilisuma', 2324, '04', 1, 'oromiya', 'd5e2fbef30a4eb668a203060ec8e5eef', 1234),
+(9, 'gfff', 'tesema', 2212, '01', 2, 'khhg', '05a70454516ecd9194c293b0e415777f', 1234),
+(10, 'yihun', 'esubalew', 2345, '02', 8, 'aaaaaa', '0b4e7a0e5fe84ad35fb5f95b9ceeac79', 56788),
+(11, 'take', 'tasaamm', 1778, '04', 2351, 'takeee', '600d6af0f320a021dc494cfa2daca569', 987),
+(12, 'gamme', 'tasamma', 1234, '02', 567, 'tekluu', 'ce90ed45bfc6f7593330bcd682b6f038', 234),
+(13, 'hjjk', 'gghjk', 1521, '01', 2323, 'cccccc', 'c1f68ec06b490b3ecb4066b1b13a9ee9', 679),
+(14, 'dfgh', 'jhjjh', 4456, '01', 45, 'zzzzzz', '53f505813177dfcc28972225164210fe', 78),
+(15, 'vvvvvvvvvvvvvvvv', 'vvvvvvfffff', 1261, '01', 2147483647, 'mmmmmmm', '934b535800b1cba8f96a5d72f72f1611', 1111);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `replyforcustomer`
+--
+
+CREATE TABLE IF NOT EXISTS `replyforcustomer` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `firstname` varchar(44) NOT NULL,
+  `lastname` varchar(44) NOT NULL,
+  `phonenumber` int(14) NOT NULL,
+  `customerfirstname` varchar(44) NOT NULL,
+  `customerlastname` varchar(44) NOT NULL,
+  `customeridnumber` int(10) NOT NULL,
+  `textarea` varchar(250) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=4 ;
+
+--
+-- Dumping data for table `replyforcustomer`
+--
+
+INSERT INTO `replyforcustomer` (`id`, `firstname`, `lastname`, `phonenumber`, `customerfirstname`, `customerlastname`, `customeridnumber`, `textarea`) VALUES
+(1, 'sanyii', 'oladema', 923754783, 'nimoo', 'oromo', 2214, 'i will come tomorow'),
+(2, 'latii', 'girmaye', 9876543, 'komar', 'tesema', 2212, 'please wait me I will come later'),
+(3, 'sanyi', 'oromo', 9785645, 'abo', 'bilisuma', 2345, 'ples wait me I wll come torwww');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `reportconsumtionpayedcustomer`
+--
+
+CREATE TABLE IF NOT EXISTS `reportconsumtionpayedcustomer` (
+  `id` int(20) NOT NULL AUTO_INCREMENT,
+  `customerfirstname` varchar(300) NOT NULL,
+  `customerlastname` varchar(300) NOT NULL,
+  `meterid` varchar(30) NOT NULL,
+  `customer_id` varchar(20) NOT NULL,
+  `Date` varchar(2) NOT NULL,
+  `Month` varchar(2) NOT NULL,
+  `Year` varchar(10) NOT NULL,
+  `price` float NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=35 ;
+
+--
+-- Dumping data for table `reportconsumtionpayedcustomer`
+--
+
+INSERT INTO `reportconsumtionpayedcustomer` (`id`, `customerfirstname`, `customerlastname`, `meterid`, `customer_id`, `Date`, `Month`, `Year`, `price`) VALUES
+(25, 'alemu', 'misgana', '2212', '2212', '02', '02', '2010', 854),
+(26, 'megertu', 'belay', '2324', '2324', '03', '03', '2010', 350),
+(27, 'habraham ', 'asfaw', '2214', '2214', '04', '04', '2010', 700),
+(34, 'nimona', 'saba', '9', '2345', '03', '03', '2011', 58.5);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `technicalreport`
+--
+
+CREATE TABLE IF NOT EXISTS `technicalreport` (
+  `id` int(22) NOT NULL AUTO_INCREMENT,
+  `firstname` varchar(55) NOT NULL,
+  `lastname` varchar(55) NOT NULL,
+  `customerfirstname` varchar(55) NOT NULL,
+  `customerlastname` varchar(55) NOT NULL,
+  `Kebele` int(4) NOT NULL,
+  `housenumber` int(50) NOT NULL,
+  `customer_id` int(50) NOT NULL,
+  `meterid` int(50) NOT NULL,
+  `Date` varchar(2) NOT NULL,
+  `Month` varchar(2) NOT NULL,
+  `Year` varchar(10) NOT NULL,
+  `task` varchar(500) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 AUTO_INCREMENT=1 ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `waterconsumtion`
+--
+
+CREATE TABLE IF NOT EXISTS `waterconsumtion` (
+  `id` int(100) NOT NULL AUTO_INCREMENT,
+  `MRfirstname` varchar(100) NOT NULL,
+  `MRlastname` varchar(100) NOT NULL,
+  `customerfirstname` varchar(100) NOT NULL,
+  `customerlastname` varchar(100) NOT NULL,
+  `kebele` varchar(10) NOT NULL,
+  `housenumber` int(100) NOT NULL,
+  `customer_id` int(100) NOT NULL,
+  `meterid` int(100) NOT NULL,
+  `Date` varchar(2) NOT NULL,
+  `Month` varchar(2) NOT NULL,
+  `Year` varchar(10) NOT NULL,
+  `previous_Reading` int(100) NOT NULL,
+  `present_Reading` int(100) NOT NULL,
+  `consumtion` float NOT NULL,
+  `price` float NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=36 ;
+
+--
+-- Dumping data for table `waterconsumtion`
+--
+
+INSERT INTO `waterconsumtion` (`id`, `MRfirstname`, `MRlastname`, `customerfirstname`, `customerlastname`, `kebele`, `housenumber`, `customer_id`, `meterid`, `Date`, `Month`, `Year`, `previous_Reading`, `present_Reading`, `consumtion`, `price`) VALUES
+(30, 'teklu', 'tesema', 'alemu', 'misgana', '01', 4545, 2214, 2214, '10', '03', '2010', 890, 1200, 310, 2170),
+(34, 'megertu', 'beley', 'imabet', 'abowa', '01', 4545, 2214, 2214, '15', '10', '2009', 100, 150, 50, 350),
+(35, '', '', '', '', '', 0, 1261, 0, '', '', '', 0, 0, 0, 0);
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
